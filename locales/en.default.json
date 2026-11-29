@@ -28,7 +28,9 @@
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "empty": "There are no products in this collection yet.",
+    "pagination": "Pages"
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -41,6 +43,11 @@
     "title": "This shop is private",
     "password": "Password",
     "enter": "Enter"
+  },
+  "products": {
+    "card": {
+      "sale": "Sale"
+    }
   },
   "search": {
     "title": "Search",

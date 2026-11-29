@@ -1,0 +1,103 @@
+{% doc %}
+  Renders one product in a collection grid: image, title, price and a Sale badge.
+
+  Everything on the card describes one variant: the one a shopper would get
+  from the product page, product.selected_or_first_available_variant.
+
+  @param {product} product - The product to show
+  @param {boolean} [lazy] - Load the image lazily: true for cards below the first row
+
+  @example
+  {% render 'product-card', product: product %}
+  {% render 'product-card', product: product, lazy: true %}
+{% enddoc %}
+
+{% liquid
+  assign variant = product.selected_or_first_available_variant
+
+  assign on_sale = false
+  if variant.compare_at_price > variant.price
+    assign on_sale = true
+  endif
+
+  assign loading = 'eager'
+  if lazy
+    assign loading = 'lazy'
+  endif
+%}
+
+<a class="product-card" href="{{ product.url }}">
+  <div class="product-card__media">
+    {% if product.featured_image %}
+      {{
+        product.featured_image
+        | image_url: width: 800
+        | image_tag:
+          widths: '200, 400, 600, 800',
+          sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+          loading: loading
+      }}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+    {% endif %}
+
+    {% if on_sale %}
+      <span class="product-card__badge">{{ 'products.card.sale' | t }}</span>
+    {% endif %}
+  </div>
+
+  <p class="product-card__title">{{ product.title | escape }}</p>
+
+  <p class="product-card__price">
+    {% if on_sale %}
+      <s class="product-card__compare">{{ variant.compare_at_price | money }}</s>
+    {% endif %}
+    {{ variant.price | money }}
+  </p>
+</a>
+
+{% stylesheet %}
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+
+  .product-card__media {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #f3efe9;
+  }
+
+  .product-card__media img,
+  .product-card__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-card__badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background-color: #8a3b12;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .product-card__title {
+    font-weight: 600;
+  }
+
+  .product-card__compare {
+    margin-right: 0.5rem;
+    opacity: 0.7;
+  }
+{% endstylesheet %}
