@@ -4,6 +4,7 @@
     "article": "Article",
     "block": "Block",
     "blog": "Blog",
+    "button": "Button",
     "cart": "Cart",
     "collection": "Collection",
     "collections": "Collections",
@@ -13,10 +14,12 @@
     "column": "Column",
     "content": "Content",
     "custom_section": "Custom section",
+    "feature_highlights": "Feature highlights",
     "fonts": "Fonts",
     "footer": "Footer",
     "group": "Group",
     "header": "Header",
+    "image": "Image",
     "layout": "Layout",
     "main": "Main",
     "page": "Page",
@@ -33,18 +36,28 @@
     "theme": "Theme",
     "typography": "Typography"
   },
+  "info": {
+    "alt_text": "Describe the picture for people who can't see it. Left empty, the image's own alt text is used."
+  },
   "labels": {
     "alignment": "Alignment",
+    "alt_text": "Alt text",
     "background": "Background",
+    "button_label": "Button text",
+    "button_style": "Button style",
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
+    "image": "Image",
     "input_corner_radius": "Input corner radius",
     "layout_direction": "Layout direction",
+    "link": "Link",
     "menu": "Menu",
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
+    "section_width": "Width",
+    "shape": "Shape",
     "show_payment_icons": "Show payment icons",
     "text_style": "Text style",
     "text": "Text"
@@ -55,6 +68,10 @@
       "center": "Center",
       "right": "Right"
     },
+    "button_style": {
+      "primary": "Filled",
+      "secondary": "Outline"
+    },
     "direction": {
       "horizontal": "Horizontal",
       "vertical": "Vertical"
@@ -62,6 +79,15 @@
     "page_width": {
       "narrow": "Narrow",
       "wide": "Wide"
+    },
+    "section_width": {
+      "page": "Page width",
+      "full": "Full width"
+    },
+    "shape": {
+      "square": "Square",
+      "landscape": "Landscape",
+      "natural": "As uploaded"
     },
     "size": {
       "large": "Large",

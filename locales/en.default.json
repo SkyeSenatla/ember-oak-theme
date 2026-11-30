@@ -4,6 +4,11 @@
     "not_found": "Page not found.",
     "back_to_shopping": "Back to shopping"
   },
+  "blocks": {
+    "button": {
+      "incomplete": "This button needs both text and a link. Shoppers won't see it until it has both."
+    }
+  },
   "blog": {
     "article_comments": "Comments",
     "article_metadata_html": "{{ date }} by {{ author }}",

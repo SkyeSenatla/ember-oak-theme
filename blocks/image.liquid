@@ -1,0 +1,87 @@
+{% doc %}
+  Renders an image the merchant picks, at the shape they choose.
+
+  With no image picked, the theme editor shows a placeholder so the block can
+  be found and filled; shoppers see nothing at all.
+
+  @example
+  {% content_for 'block', type: 'image', id: 'image' %}
+{% enddoc %}
+
+{% liquid
+  assign image = block.settings.image
+  assign alt = block.settings.alt | default: image.alt
+%}
+
+{% if image != blank %}
+  <div class="image-block image-block--{{ block.settings.shape }}">
+    {{
+      image
+      | image_url: width: 1200
+      | image_tag:
+        widths: '400, 600, 800, 1200',
+        sizes: '(min-width: 990px) 33vw, 100vw',
+        loading: 'lazy',
+        alt: alt
+    }}
+  </div>
+{% elsif request.design_mode %}
+  <div class="image-block image-block--{{ block.settings.shape }}">
+    {{ 'image' | placeholder_svg_tag: 'image-block__placeholder' }}
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .image-block {
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #f3efe9;
+  }
+
+  .image-block img,
+  .image-block__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .image-block--square {
+    aspect-ratio: 1;
+  }
+
+  .image-block--landscape {
+    aspect-ratio: 3 / 2;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "t:labels.alt_text",
+      "info": "t:info.alt_text"
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "t:labels.shape",
+      "default": "square",
+      "options": [
+        { "value": "square", "label": "t:options.shape.square" },
+        { "value": "landscape", "label": "t:options.shape.landscape" },
+        { "value": "natural", "label": "t:options.shape.natural" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:general.image" }]
+}
+{% endschema %}

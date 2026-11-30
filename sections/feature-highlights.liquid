@@ -1,0 +1,128 @@
+{% comment %}
+  Feature highlights: a band of theme blocks the merchant builds in the editor.
+  The section only decides the band (width, spacing, background); everything
+  inside it is the merchant's choice of blocks.
+{% endcomment %}
+
+<div
+  class="feature-highlights feature-highlights--{{ section.settings.width }}"
+  style="
+    --feature-padding: {{ section.settings.padding }}px;
+    --feature-background: {{ section.settings.background }};
+  "
+>
+  <div class="feature-highlights__inner">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .feature-highlights {
+    padding-block: var(--feature-padding);
+    background-color: var(--feature-background);
+  }
+
+  .feature-highlights--full {
+    grid-column: 1 / -1;
+    padding-inline: var(--page-margin);
+  }
+
+  .feature-highlights__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.feature_highlights",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:labels.section_width",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "t:options.section_width.page" },
+        { "value": "full", "label": "t:options.section_width.full" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:labels.padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "t:general.colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:labels.background",
+      "default": "#F6F1EA"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.feature_highlights",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "settings": { "text": "Poured by hand in Bloemfontein", "text_style": "text--title" }
+        },
+        "row": {
+          "type": "group",
+          "settings": { "layout_direction": "group--horizontal", "padding": 0 },
+          "blocks": {
+            "soy": {
+              "type": "group",
+              "settings": { "layout_direction": "group--vertical", "alignment": "flex-start", "padding": 16 },
+              "blocks": {
+                "soy-title": { "type": "text", "settings": { "text": "Pure soy wax", "text_style": "text--subtitle" } },
+                "soy-text": { "type": "text", "settings": { "text": "A clean, slow burn with no paraffin.", "text_style": "text--normal" } }
+              },
+              "block_order": ["soy-title", "soy-text"]
+            },
+            "wicks": {
+              "type": "group",
+              "settings": { "layout_direction": "group--vertical", "alignment": "flex-start", "padding": 16 },
+              "blocks": {
+                "wicks-title": { "type": "text", "settings": { "text": "Cotton wicks", "text_style": "text--subtitle" } },
+                "wicks-text": { "type": "text", "settings": { "text": "Lead-free, trimmed for an even flame.", "text_style": "text--normal" } }
+              },
+              "block_order": ["wicks-title", "wicks-text"]
+            },
+            "refills": {
+              "type": "group",
+              "settings": { "layout_direction": "group--vertical", "alignment": "flex-start", "padding": 16 },
+              "blocks": {
+                "refills-title": { "type": "text", "settings": { "text": "Refill the jar", "text_style": "text--subtitle" } },
+                "refills-text": { "type": "text", "settings": { "text": "Bring the jar back and we'll fill it again.", "text_style": "text--normal" } }
+              },
+              "block_order": ["refills-title", "refills-text"]
+            }
+          },
+          "block_order": ["soy", "wicks", "refills"]
+        },
+        "button": {
+          "type": "button",
+          "settings": { "label": "Shop all candles", "link": "shopify://collections/all", "style": "primary" }
+        }
+      },
+      "block_order": ["heading", "row", "button"]
+    }
+  ]
+}
+{% endschema %}
